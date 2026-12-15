@@ -23,6 +23,13 @@
         }
     </script>
 
+    <a class="sidebar-profile" href="{{ '/' | relative_url }}" aria-label="Shurimp 홈">
+        <span class="sidebar-profile-avatar">
+            <img src="{{ '/assets/profile/shurimp-reference.png' | relative_url }}" alt="작은 흰색 토끼 장식 프로필 사진" width="452" height="430">
+        </span>
+        <span class="sidebar-profile-name">Shurimp</span>
+        <span class="sidebar-profile-tagline">Tools in hand, brain in gear</span>
+    </a>
     <nav role="navigation">
         <div id="book-search-input" role="search">
             <input type="text" placeholder="Type to search" />
@@ -31,23 +38,6 @@
             <a href="{{site.baseurl}}/assets/search.html">Click to Search</a>
         </div>
         <ul class="summary">
-            {% if page.url == "/index.html" or page.url == "/" %}
-            <li class="chapter active" data-level="1.1" data-path="{{site.baseurl}}">
-            {% else %}
-            <li class="chapter" data-level="1.1" data-path="{{site.baseurl}}">
-            {% endif %}
-                <a href="{{site.baseurl}}/" onclick="pageScrollToTop(this)">
-                    {{ site.title | escape }}
-                </a>
-                {% if site.toc.enabled %}
-                    {% if site.toc.enabled_index %}
-                        {% include toc.html html=content h_min=site.toc.h_min h_max=site.toc.h_max %}
-                    {% endif %}
-                {% endif %}
-            </li>
-
-            <li class="divider"></li>
-
             {% for item in site.data.navigation %}
                 <li class="chapter{% if page.url == item.url or page.portfolio_section == item.key %} active{% endif %}" data-path="{{ item.url | relative_url }}">
                     <a href="{{ item.url | relative_url }}" onclick="pageScrollToTop(this)">{{ item.title | escape }}</a>

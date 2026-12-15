@@ -3,3 +3,49 @@
  * Its purpose is for users of the theme to be able to add css rules from a blank file
  *   these get simply added to the ones already active in the layout.
  */
+/* Sidebar profile: display the photo area of the supplied reference image. */
+.book .book-summary { background: #f5f7f9; }
+.book-summary .sidebar-profile {
+    display: block;
+    padding: 26px 24px 28px;
+    color: #707070;
+    text-decoration: none;
+}
+.sidebar-profile-avatar {
+    display: block;
+    position: relative;
+    width: 158px;
+    height: 158px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background: #48484a;
+    margin-bottom: 24px;
+}
+.sidebar-profile-avatar img {
+    position: absolute;
+    width: 198.245614%;
+    max-width: none;
+    height: auto;
+    left: -18.421053%;
+    top: -8.771930%;
+}
+.sidebar-profile-name {
+    display: block;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+.sidebar-profile-tagline {
+    display: block;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.55;
+    letter-spacing: .1px;
+}
+.book .book-summary ul.summary { padding-top: 8px; }
+.book .book-summary ul.summary > li > a { padding: 12px 24px; }
+.book .book-summary ul.summary > li.active > a { font-weight: 600; }
+.book-summary .sidebar-profile:focus-visible { outline: 2px solid #4183c4; outline-offset: -4px; }
