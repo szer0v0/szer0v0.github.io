@@ -23,12 +23,18 @@
         }
     </script>
 
-    <a class="sidebar-profile" href="{{ '/' | relative_url }}" aria-label="Shurimp 홈">
+    {% assign profile_collection = site.collections | where: "label", "pages" | first %}
+    {% assign profile = profile_collection.docs | where: "sidebar_profile", true | first %}
+    <a class="sidebar-profile" href="{{ profile.url | default: '/' | relative_url }}" aria-label="{{ profile.profile_name | default: site.title | escape }} 소개">
         <span class="sidebar-profile-avatar">
-            <img src="{{ '/assets/profile/shurimp-reference.png' | relative_url }}" alt="작은 흰색 토끼 장식 프로필 사진" width="452" height="430">
+            {% if profile.profile_image and profile.profile_image != empty %}
+            <img src="{{ profile.profile_image | relative_url }}" alt="{{ profile.profile_name | escape }} 프로필 사진" width="158" height="158">
+            {% else %}
+            <svg class="sidebar-profile-placeholder" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="35" r="18"/><path d="M17 92v-9a33 33 0 0 1 66 0v9z"/></svg>
+            {% endif %}
         </span>
-        <span class="sidebar-profile-name">Shurimp</span>
-        <span class="sidebar-profile-tagline">Tools in hand, brain in gear</span>
+        <span class="sidebar-profile-name">{{ profile.profile_name | default: site.title | escape }}</span>
+        <span class="sidebar-profile-tagline">{{ profile.profile_bio | escape }}</span>
     </a>
     <nav role="navigation">
         <div id="book-search-input" role="search">

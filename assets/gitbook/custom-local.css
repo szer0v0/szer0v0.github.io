@@ -3,7 +3,7 @@
  * Its purpose is for users of the theme to be able to add css rules from a blank file
  *   these get simply added to the ones already active in the layout.
  */
-/* Sidebar profile: display the photo area of the supplied reference image. */
+/* Editable sidebar profile, configured in _pages/about.md. */
 .book .book-summary { background: #f5f7f9; }
 .book-summary .sidebar-profile {
     display: block;
@@ -23,19 +23,20 @@
     margin-bottom: 24px;
 }
 .sidebar-profile-avatar img {
-    position: absolute;
-    width: 198.245614%;
-    max-width: none;
-    height: auto;
-    left: -18.421053%;
-    top: -8.771930%;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
+.sidebar-profile-placeholder { width: 100%; height: 100%; fill: #a6adb5; background: #e6e9ed; }
 .sidebar-profile-name {
     display: block;
     font-size: 38px;
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -1px;
+    overflow-wrap: anywhere;
     margin-bottom: 15px;
 }
 .sidebar-profile-tagline {
