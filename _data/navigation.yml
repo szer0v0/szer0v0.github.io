@@ -4,6 +4,10 @@
 - key: projects
   title: 프로젝트
   url: /topics/projects/
+  children:
+    - key: git-blog
+      title: Git Blog
+      url: /topics/projects/git-blog/
 - key: computer-science
   title: 컴퓨터공학
   url: /topics/computer-science/

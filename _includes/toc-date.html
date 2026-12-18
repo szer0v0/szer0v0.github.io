@@ -68,15 +68,26 @@
                         {% include toc.html html=content h_min=site.toc.h_min h_max=site.toc.h_max %}
                     {% endif %}
                     {% assign section_posts = site.posts | where: "portfolio_section", item.key %}
-                    {% if section_posts.size > 0 %}
+                    {% if section_posts.size > 0 or item.children.size > 0 %}
                     <ul>
-                        {% for post in section_posts %}
-                        <li class="chapter{% if page.url == post.url %} active{% endif %}" data-path="{{ post.url | relative_url }}">
-                            <a href="{{ post.url | relative_url }}" onclick="pageScrollToTop(this)">{{ post.title | escape }}</a>
-                            {% if page.url == post.url and site.toc.enabled %}
-                                {% include toc.html html=content h_min=site.toc.h_min h_max=site.toc.h_max %}
+                        {% assign group_keys = item.children | map: "key" %}
+                        {% for group in item.children %}
+                        {% assign group_posts = section_posts | where: "portfolio_group", group.key | sort: "date" %}
+                        <li class="chapter{% if page.url == group.url or page.portfolio_section == item.key and page.portfolio_group == group.key %} active{% endif %}" data-path="{{ group.url | relative_url }}">
+                            <a href="{{ group.url | relative_url }}" onclick="pageScrollToTop(this)">{{ group.title | escape }}</a>
+                            {% if group_posts.size > 0 %}
+                            <ul>
+                                {% for post in group_posts %}
+                                    {% include sidebar-post.html post=post %}
+                                {% endfor %}
+                            </ul>
                             {% endif %}
                         </li>
+                        {% endfor %}
+                        {% for post in section_posts %}
+                            {% unless group_keys contains post.portfolio_group %}
+                                {% include sidebar-post.html post=post %}
+                            {% endunless %}
                         {% endfor %}
                     </ul>
                     {% endif %}
