@@ -4,7 +4,6 @@
  *   these get simply added to the ones already active in the layout.
  */
 /* Editable sidebar profile, configured in _pages/about.md. */
-.book .book-summary { background: #f5f7f9; }
 .book-summary .sidebar-profile {
     display: block;
     padding: 26px 24px 28px;
@@ -46,7 +45,4 @@
     line-height: 1.55;
     letter-spacing: .1px;
 }
-.book .book-summary ul.summary { padding-top: 8px; }
-.book .book-summary ul.summary > li > a { padding: 12px 24px; }
-.book .book-summary ul.summary > li.active > a { font-weight: 600; }
 .book-summary .sidebar-profile:focus-visible { outline: 2px solid #4183c4; outline-offset: -4px; }
