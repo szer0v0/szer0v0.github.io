@@ -23,6 +23,19 @@
         }
     </script>
 
+    {% assign profile_collection = site.collections | where: "label", "pages" | first %}
+    {% assign profile = profile_collection.docs | where: "sidebar_profile", true | first %}
+    <a class="sidebar-profile" href="{{ profile.url | default: '/' | relative_url }}" aria-label="{{ profile.profile_name | default: site.title | escape }} 소개">
+        <span class="sidebar-profile-avatar">
+            {% if profile.profile_image and profile.profile_image != empty %}
+            <img src="{{ profile.profile_image | relative_url }}" alt="{{ profile.profile_name | escape }} 프로필 사진" width="158" height="158">
+            {% else %}
+            <svg class="sidebar-profile-placeholder" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="35" r="18"/><path d="M17 92v-9a33 33 0 0 1 66 0v9z"/></svg>
+            {% endif %}
+        </span>
+        <span class="sidebar-profile-name">{{ profile.profile_name | default: site.title | escape }}</span>
+        <span class="sidebar-profile-tagline">{{ profile.profile_bio | escape }}</span>
+    </a>
     <nav role="navigation">
         <div id="book-search-input" role="search">
             <input type="text" placeholder="Type to search" />
@@ -48,72 +61,27 @@
 
             <li class="divider"></li>
 
-            {% if site.ordered_collections %}
-                {% for label in site.ordered_collections %}
-                    {% assign collection = site.collections | where: "label", label | first %}
-                    <!-- <p>{{ collection.label }}</p> -->
-                    {% if collection.output %}
-                        {% if collection.label == "posts" %}
-                            {% assign reversed_posts = site[collection.label] | reverse %}
-                        {% else %}
-                            {% assign reversed_posts = site[collection.label] %}
-                        {% endif %}
-
-                        {% for post in reversed_posts %}
-                            {% if page.url == post.url %}
-                            <li class="chapter active" data-level="1.2" data-path="{{site.baseurl}}{{post.url}}">
-                            {% else %}
-                            <li class="chapter" data-level="1.1" data-path="{{site.baseurl}}{{post.url}}">
-                            {% endif %}
-                                <a href="{{site.baseurl}}{{post.url}}" onclick="pageScrollToTop(this)">
-                                    {{ post.title | escape }}
-                                </a>
-                                {% if site.toc.enabled %}
-                                    {% if page.url == post.url %}
-                                        {% include toc.html html=content h_min=site.toc.h_min h_max=site.toc.h_max %}
-                                    {% endif %}
-                                {% endif %}
-                            </li>
-                        {% endfor %}
-
-                        {% if reversed_posts.size > 0 %}
-                            <li class="divider"></li>
-                        {% endif %}
+            {% for item in site.data.navigation %}
+                <li class="chapter{% if page.url == item.url or page.portfolio_section == item.key %} active{% endif %}" data-path="{{ item.url | relative_url }}">
+                    <a href="{{ item.url | relative_url }}" onclick="pageScrollToTop(this)">{{ item.title | escape }}</a>
+                    {% if page.url == item.url and site.toc.enabled %}
+                        {% include toc.html html=content h_min=site.toc.h_min h_max=site.toc.h_max %}
                     {% endif %}
-                {% endfor %}
-            {% else %}
-                {% for collection in site.collections %}
-                    <!-- <p>{{ collection.label }}</p> -->
-                    {% if collection.output %}
-                        {% if collection.label == "posts" %}
-                            {% assign reversed_posts = site[collection.label] | reverse %}
-                        {% else %}
-                            {% assign reversed_posts = site[collection.label] %}
-                        {% endif %}
-
-                        {% for post in reversed_posts %}
-                            {% if page.url == post.url %}
-                            <li class="chapter active" data-level="1.2" data-path="{{site.baseurl}}{{post.url}}">
-                            {% else %}
-                            <li class="chapter" data-level="1.1" data-path="{{site.baseurl}}{{post.url}}">
+                    {% assign section_posts = site.posts | where: "portfolio_section", item.key %}
+                    {% if section_posts.size > 0 %}
+                    <ul>
+                        {% for post in section_posts %}
+                        <li class="chapter{% if page.url == post.url %} active{% endif %}" data-path="{{ post.url | relative_url }}">
+                            <a href="{{ post.url | relative_url }}" onclick="pageScrollToTop(this)">{{ post.title | escape }}</a>
+                            {% if page.url == post.url and site.toc.enabled %}
+                                {% include toc.html html=content h_min=site.toc.h_min h_max=site.toc.h_max %}
                             {% endif %}
-                                <a href="{{site.baseurl}}{{post.url}}" onclick="pageScrollToTop(this)">
-                                    {{ post.title | escape }}
-                                </a>
-                                {% if site.toc.enabled %}
-                                    {% if page.url == post.url %}
-                                        {% include toc.html html=content h_min=site.toc.h_min h_max=site.toc.h_max %}
-                                    {% endif %}
-                                {% endif %}
-                            </li>
+                        </li>
                         {% endfor %}
-
-                        {% if reversed_posts.size > 0 %}
-                            <li class="divider"></li>
-                        {% endif %}
+                    </ul>
                     {% endif %}
-                {% endfor %}
-            {% endif %}
+                </li>
+            {% endfor %}
         </ul>
     </nav>
 </div>
