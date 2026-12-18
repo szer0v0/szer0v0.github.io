@@ -46,27 +46,3 @@
     letter-spacing: .1px;
 }
 .book-summary .sidebar-profile:focus-visible { outline: 2px solid #4183c4; outline-offset: -4px; }
-
-/* Keep desktop navigation visible across page changes and saved toggle states. */
-@media (min-width: 601px) {
-    .book .book-summary {
-        position: fixed !important;
-        top: 0;
-        bottom: 0;
-        left: 0 !important;
-        width: 300px !important;
-        overflow-y: auto;
-    }
-    .book .book-body {
-        left: 300px !important;
-    }
-    .book .book-body .book-header {
-        width: calc(100% - 300px);
-    }
-    .book .divider-content-summary,
-    .book .book-header .toggle-summary,
-    .book .book-header a:has(.fa-align-justify),
-    .book .book-header [aria-label="Toggle navigation"] {
-        display: none !important;
-    }
-}
